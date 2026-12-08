@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeBite — Know Before You Eat</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'surface': 'rgb(var(--sb-surface) / <alpha-value>)',
+                        'on-surface': 'rgb(var(--sb-on-surface) / <alpha-value>)',
+                        'surface-container-low': 'rgb(var(--sb-surface-container-low) / <alpha-value>)',
+                        'on-surface-container-low': 'rgb(var(--sb-on-surface) / <alpha-value>)',
+                        'surface-container': 'rgb(var(--sb-surface-container) / <alpha-value>)',
+                        'on-surface-container': 'rgb(var(--sb-on-surface) / <alpha-value>)',
+                        'surface-container-high': 'rgb(var(--sb-surface-container-high) / <alpha-value>)',
+                        'on-surface-container-high': 'rgb(var(--sb-on-surface) / <alpha-value>)',
+                        'on-surface-variant': 'rgb(var(--sb-on-surface-variant) / <alpha-value>)',
+                        'primary': 'rgb(var(--sb-primary) / <alpha-value>)',
+                        'on-primary': 'rgb(var(--sb-on-primary) / <alpha-value>)',
+                        'primary-container': 'rgb(var(--sb-primary-container) / <alpha-value>)',
+                        'on-primary-container': 'rgb(var(--sb-on-primary-container) / <alpha-value>)',
+                        'accent': 'rgb(var(--sb-accent) / <alpha-value>)',
+                        'on-accent': 'rgb(var(--sb-on-accent) / <alpha-value>)',
+                        'outline': 'rgb(var(--sb-outline) / <alpha-value>)',
+                        'outline-variant': 'rgb(var(--sb-outline-variant) / <alpha-value>)',
+                        'warning': 'rgb(var(--sb-warning) / <alpha-value>)',
+                        'on-warning': 'rgb(var(--sb-surface) / <alpha-value>)',
+                        'complaint': 'rgb(var(--sb-complaint) / <alpha-value>)',
+                        'on-complaint': 'rgb(var(--sb-surface) / <alpha-value>)',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '64px',
+                        'page-margin': '32px',
+                    },
+                    fontFamily: {
+                        'display': ['"Bodoni Moda"', 'sans-serif'],
+                        'headline': ['"Bodoni Moda"', 'sans-serif'],
+                        'title': ['"Raleway"', 'sans-serif'],
+                        'body': ['"Raleway"', 'sans-serif'],
+                        'label': ['"Raleway"', 'sans-serif'],
+                        'mono': ['"Source Code Pro"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '600' }],
+                        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+                        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '600' }],
+                        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+                        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '500' }],
+                        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+                        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '500' }],
+                        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+                        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+                        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+                        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '180ms',
+                        'image-zoom': '500ms',
+                        'surface-enter': '300ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --sb-surface: 247 248 246;
+            --sb-on-surface: 18 22 19;
+            --sb-surface-container-low: 239 242 238;
+            --sb-surface-container: 255 255 255;
+            --sb-surface-container-high: 229 233 228;
+            --sb-on-surface-variant: 72 82 74;
+            --sb-primary: 20 98 62;
+            --sb-on-primary: 255 255 255;
+            --sb-primary-container: 214 242 226;
+            --sb-on-primary-container: 12 66 41;
+            --sb-accent: 16 108 66;
+            --sb-on-accent: 255 255 255;
+            --sb-outline: 145 156 148;
+            --sb-outline-variant: 206 214 208;
+            --sb-warning: 163 92 8;
+            --sb-complaint: 178 44 40;
+        }
+
+        html.dark {
+            --sb-surface: 16 17 16;
+            --sb-on-surface: 245 245 240;
+            --sb-surface-container-low: 25 27 25;
+            --sb-surface-container: 34 37 34;
+            --sb-surface-container-high: 45 49 46;
+            --sb-on-surface-variant: 165 170 164;
+            --sb-primary: 23 107 69;
+            --sb-on-primary: 245 245 240;
+            --sb-primary-container: 0 57 33;
+            --sb-on-primary-container: 164 244 195;
+            --sb-accent: 57 201 130;
+            --sb-on-accent: 0 33 16;
+            --sb-outline: 63 73 66;
+            --sb-outline-variant: 41 51 44;
+            --sb-warning: 233 164 74;
+            --sb-complaint: 217 92 87;
+        }
+
+        .editorial-scrim {
+            background: linear-gradient(180deg, rgba(16, 17, 16, 0.05) 0%, rgba(16, 17, 16, 0.45) 55%, rgba(16, 17, 16, 0.92) 100%);
+        }
+
+        .glass-panel {
+            background: rgb(var(--sb-surface-container-low) / 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .shield-glow {
+            box-shadow: 0 24px 64px -16px rgba(23, 107, 69, 0.35), 0 0 0 1px rgba(57, 201, 130, 0.16);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+    <script>
+        try {
+            if (localStorage.getItem('safebite_theme') === 'light') {
+                document.documentElement.classList.remove('dark');
+            }
+        } catch (_) {}
+    </script>
+</head>
+
+<body class="min-h-screen overflow-x-hidden bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+    <!-- TOP NAVIGATION -->
+    <header class="sticky top-0 z-40 border-b border-outline-variant bg-surface/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 md:px-8 h-20 flex items-center justify-between gap-6">
+            <a href="#home" class="flex items-center gap-3 group shrink-0">
+                <div class="w-10 h-10 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center shadow-lg group-hover:border-accent transition-colors duration-state-change">
+                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="shieldGrad" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#39C982"></stop>
+                                <stop offset="55%" stop-color="#176B45"></stop>
+                                <stop offset="100%" stop-color="#003921"></stop>
+                            </linearGradient>
+                            <linearGradient id="shieldFacet" x1="16" y1="3" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#A4F4C3" stop-opacity="0.35"></stop>
+                                <stop offset="100%" stop-color="#002110" stop-opacity="0.6"></stop>
+                            </linearGradient>
+                        </defs>
+                        <path d="M16 2.5L5 7.2V15.4C5 22.1 9.7 28.2 16 30C22.3 28.2 27 22.1 27 15.4V7.2L16 2.5Z" fill="url(#shieldGrad)" stroke="#39C982" stroke-opacity="0.55" stroke-width="1.2"></path>
+                        <path d="M16 2.5V30C22.3 28.2 27 22.1 27 15.4V7.2L16 2.5Z" fill="url(#shieldFacet)"></path>
+                        <path d="M13 10.5V15.5C13 16.9 14.1 18 15.5 18H16.5C17.9 18 19 16.9 19 15.5V10.5M16 10.5V22.5" stroke="#F5F5F0" stroke-width="1.5" stroke-linecap="round"></path>
+                        <circle cx="16" cy="7.5" r="1.2" fill="#39C982"></circle>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-headline text-title-lg text-on-surface tracking-tight">SafeBite</span>
+                    <span class="font-label text-label-sm text-on-surface-variant hidden sm:block">Know Before You Eat.</span>
+                </div>
+            </a>
+
+            <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+                <a href="#home" class="font-label text-label-lg text-accent border-b border-accent pb-1">Home</a>
+                <a href="#explore" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Explore</a>
+                <a href="#ai-assistant" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">AI Assistant</a>
+                <a href="#insights" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Insights</a>
+                <a href="#about" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+            </nav>
+
+            <!-- Right: Search, Menu & Help -->
+            <div class="flex items-center gap-3 shrink-0">
+                <button id="toggle-search-btn" type="button" aria-label="Search restaurants"
+                    class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-accent hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </button>
+
+                <button id="menu-help-btn" type="button" aria-label="Open menu and help" aria-expanded="false"
+                    aria-controls="menu-help-dialog"
+                    class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low border border-outline text-on-surface hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="nav-search-bar" class="hidden border-t border-outline-variant bg-surface-container-low">
+            <div class="max-w-7xl mx-auto px-6 md:px-8 py-4 flex items-center gap-4">
+                <i data-lucide="search" class="w-4 h-4 text-accent shrink-0"></i>
+                <input id="restaurant-search-input" type="search"
+                    placeholder="Search restaurants by name, location, or cuisine (e.g. Udupi Ruchi, Bengaluru)..."
+                    class="w-full bg-transparent border-0 text-on-surface placeholder-on-surface-variant font-body text-body-md focus:ring-0 focus:outline-none">
+                <button id="clear-search-btn" type="button"
+                    class="min-h-[44px] px-3 font-label text-label-lg text-on-surface-variant hover:text-on-surface shrink-0">Close</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="home" class="relative overflow-hidden border-b border-outline-variant">
+            <div class="max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 flex flex-col gap-6">
+                    <p class="font-label text-label-sm uppercase text-accent tracking-widest">INTELLIGENT RESTAURANT DISCOVERY</p>
+                    <h1 class="font-headline text-display-xl-mobile md:text-display-xl text-on-surface text-balance">
+                        Know <span class="text-accent italic font-medium">Where</span> You Eat.
+                    </h1>
+                    <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                        Discover restaurants, explore real customer experiences and understand hygiene feedback before your next dining experience.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#explore"
+                            class="min-h-[44px] px-6 py-3 rounded-full bg-surface-container border border-outline text-on-surface hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change">
+                            <span>Explore Restaurants</span>
+                        </a>
+                        <a href="#ai-assistant"
+                            class="min-h-[44px] px-6 py-3 rounded-full bg-primary text-on-primary hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Ask SafeBite AI</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col items-center lg:items-end gap-4">
+                    <div class="w-full max-w-[340px] flex flex-col gap-4">
+                        <div class="aspect-square w-full rounded-xl overflow-hidden bg-surface border border-outline-variant shield-glow">
+                            <img src="/images/hero_shield.jpg" alt="SafeBite shield with fork emblem" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex items-center justify-between px-4 py-3 rounded-md bg-surface-container border border-outline-variant">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-accent"></span>
+                                <span class="font-label text-label-lg text-on-surface">Review Evidence Engine</span>
+                            </div>
+                            <span class="font-mono text-mono-sm text-accent tabular-nums">4 Signals</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESTAURANT DISCOVERY GALLERY -->
+        <section id="explore" class="max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-24 border-b border-outline-variant">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="flex flex-col gap-2">
+                    <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface">Discover Restaurants</h2>
+                    <p id="explore-subtitle" class="font-body text-body-lg text-on-surface-variant">
+                        Explore dining experiences through real customer feedback.
+                    </p>
+                </div>
+
+                <div id="gallery-filters" class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-filter="all"
+                        class="filter-pill min-h-[44px] px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">All</button>
+                    <button type="button" data-filter="South Indian"
+                        class="filter-pill min-h-[44px] px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">South Indian</button>
+                    <button type="button" data-filter="North Indian"
+                        class="filter-pill min-h-[44px] px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">North Indian</button>
+                    <button type="button" data-filter="Chinese"
+                        class="filter-pill min-h-[44px] px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Chinese</button>
+                    <button type="button" data-filter="Fast Food"
+                        class="filter-pill min-h-[44px] px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Fast Food</button>
+                </div>
+            </div>
+
+            <div id="restaurant-masonry" class="columns-1 sm:columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-5 space-y-5"></div>
+            <div class="mt-8 flex justify-center">
+                <button id="load-more-restaurants-btn" type="button"
+                    class="hidden min-h-[44px] px-6 py-2.5 rounded-full bg-surface-container border border-outline text-on-surface hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent font-label text-label-lg transition-colors duration-state-change">
+                    Load more restaurants
+                </button>
+            </div>
+            <p id="gallery-empty-state" class="hidden py-12 text-center font-body text-body-lg text-on-surface-variant">
+                No restaurants match your current filter. Try clearing the search or switching categories.
+            </p>
+        </section>
+
+        <!-- HYGIENE INTELLIGENCE SECTION -->
+        <section id="insights" class="bg-surface-container-low border-b border-outline-variant">
+            <div class="max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-24">
+                <div class="max-w-2xl mb-12 flex flex-col gap-3">
+                    <p class="font-label text-label-sm uppercase text-accent">HYGIENE INTELLIGENCE</p>
+                    <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                        Beyond the Taste. Understand the Experience.
+                    </h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <article class="h-full bg-surface-container border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-6 hover:border-primary transition-colors duration-state-change">
+                        <div class="w-12 h-12 rounded-md bg-primary-container border border-primary flex items-center justify-center text-accent shadow-inner">
+                            <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <h3 class="font-title text-title-lg text-on-surface">Food Quality</h3>
+                            <p class="font-body text-body-md text-on-surface-variant">Detect mentions of stale, spoiled or bad-quality food.</p>
+                        </div>
+                    </article>
+
+                    <article class="h-full bg-surface-container border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-6 hover:border-primary transition-colors duration-state-change">
+                        <div class="w-12 h-12 rounded-md bg-primary-container border border-primary flex items-center justify-center text-accent shadow-inner">
+                            <i data-lucide="scan-search" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <h3 class="font-title text-title-lg text-on-surface">Foreign Objects</h3>
+                            <p class="font-body text-body-md text-on-surface-variant">Identify reports mentioning stones, hair or unwanted objects.</p>
+                        </div>
+                    </article>
+
+                    <article class="h-full bg-surface-container border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-6 hover:border-primary transition-colors duration-state-change">
+                        <div class="w-12 h-12 rounded-md bg-primary-container border border-primary flex items-center justify-center text-accent shadow-inner">
+                            <i data-lucide="bug" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <h3 class="font-title text-title-lg text-on-surface">Pest Concerns</h3>
+                            <p class="font-body text-body-md text-on-surface-variant">Identify customer reports mentioning cockroaches, insects or rodents.</p>
+                        </div>
+                    </article>
+
+                    <article class="h-full bg-surface-container border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-6 hover:border-primary transition-colors duration-state-change">
+                        <div class="w-12 h-12 rounded-md bg-primary-container border border-primary flex items-center justify-center text-accent shadow-inner">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <h3 class="font-title text-title-lg text-on-surface">Restaurant Cleanliness</h3>
+                            <p class="font-body text-body-md text-on-surface-variant">Identify complaints about dirty tables, plates and kitchens.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="mt-14 pt-12 border-t border-outline-variant">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <span class="font-label text-label-sm uppercase text-accent">REAL CUSTOMER EVIDENCE</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant">Live excerpts from data/zomato.csv</span>
+                    </div>
+                    <div id="featured-evidence-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <p class="font-body text-body-md text-on-surface-variant col-span-full">Loading real review evidence...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI ASSISTANT SECTION -->
+        <section id="ai-assistant" class="max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-24 border-b border-outline-variant">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <div class="inline-flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-primary-container border border-accent flex items-center justify-center text-accent shield-glow">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-label text-label-sm uppercase text-accent">DINING INTELLIGENCE AI</span>
+                    </div>
+                    <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                        Meet Your Dining Intelligence Assistant.
+                    </h2>
+                    <p class="font-body text-body-lg text-on-surface-variant">
+                        Ask questions. Explore reviews. Understand customer experiences.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 flex flex-col gap-6">
+                    <div class="glass-panel border border-outline rounded-xl p-6 shadow-2xl flex flex-col gap-5">
+                        <form id="ai-assistant-form" class="flex items-center gap-2 sm:gap-3">
+                            <label class="relative flex items-center w-full min-w-0">
+                                <span class="sr-only">Ask SafeBite AI</span>
+                                <span aria-hidden="true" class="absolute left-4 text-accent">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                </span>
+                                <input id="ai-query-input" type="text"
+                                    value="Are there any hygiene complaints about Udupi Ruchi?"
+                                    placeholder="Ask about a restaurant, stale food, or cleanliness..."
+                                    class="w-full min-w-0 pl-11 pr-4 py-3.5 rounded-full bg-surface border border-outline text-on-surface placeholder-on-surface-variant font-body text-body-md focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none">
+                            </label>
+                            <button id="voice-mic-btn" type="button" aria-label="Ask by voice" aria-pressed="false"
+                                class="shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container border border-outline text-on-surface-variant hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+                                <i data-lucide="mic" class="w-5 h-5"></i>
+                            </button>
+                            <button type="submit" aria-label="Send question to SafeBite AI"
+                                class="shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change shadow-lg">
+                                <i data-lucide="arrow-up" class="w-5 h-5"></i>
+                            </button>
+                        </form>
+
+                        <!-- Voice Controls & Live Status -->
+                        <div class="flex flex-col gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button id="voice-autoplay-toggle" type="button" aria-pressed="false"
+                                    class="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-accent hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent font-label text-label-lg transition-colors duration-state-change">
+                                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                    <span>Read answers aloud: <strong id="voice-autoplay-label">OFF</strong></span>
+                                </button>
+                                <button id="voice-pause-btn" type="button"
+                                    class="hidden min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent font-label text-label-lg transition-colors duration-state-change">
+                                    <i data-lucide="pause" class="w-4 h-4"></i>
+                                    <span id="voice-pause-label">Pause</span>
+                                </button>
+                                <button id="voice-stop-btn" type="button"
+                                    class="hidden min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent font-label text-label-lg transition-colors duration-state-change">
+                                    <i data-lucide="square" class="w-4 h-4"></i>
+                                    <span>Stop speaking</span>
+                                </button>
+                                <button id="voice-read-reviews-btn" type="button"
+                                    class="hidden min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent font-label text-label-lg transition-colors duration-state-change">
+                                    <i data-lucide="audio-lines" class="w-4 h-4"></i>
+                                    <span>Read reviews aloud</span>
+                                </button>
+                            </div>
+                            <div id="voice-status-region" role="status" aria-live="polite" aria-atomic="true"
+                                class="hidden flex items-center gap-2 px-3.5 py-2 rounded-md bg-surface-container border border-outline-variant font-body text-body-md text-on-surface-variant break-words">
+                                <span id="voice-listening-dot" class="hidden w-2 h-2 rounded-full bg-on-surface-variant animate-pulse shrink-0"></span>
+                                <span id="voice-status-text"></span>
+                            </div>
+                        </div>
+
+                        <!-- AI Response Box -->
+                        <div id="ai-response-box" aria-live="polite" aria-atomic="true" aria-busy="false"
+                            class="rounded-lg bg-surface-container border border-outline-variant p-5 flex flex-col gap-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-label text-label-sm uppercase text-accent">SafeBite Evidence Summary</span>
+                                <span id="ai-evidence-count" class="font-mono text-mono-sm text-on-surface-variant">Welcome — ask a question</span>
+                            </div>
+                            <p id="ai-answer-text" class="font-body text-body-lg text-on-surface break-words">
+                                Ask about any Bengaluru restaurant, stale food, cleanliness, or pest reports to inspect matching customer reviews.
+                            </p>
+                            <div id="ai-suggestion-chips" class="hidden flex flex-wrap gap-2"></div>
+                            <div id="ai-evidence-quotes" class="flex flex-col gap-3"></div>
+                            <button id="ai-show-more-btn" type="button"
+                                class="hidden min-h-[44px] self-start px-4 py-2 rounded-full bg-surface border border-outline text-on-surface hover:border-accent hover:text-accent font-label text-label-lg">
+                                Show more reviews
+                            </button>
+                            <div id="ai-positive-section" class="hidden flex flex-col gap-3 border-t border-outline-variant pt-4">
+                                <span class="font-label text-label-sm uppercase text-accent">Positive Cleanliness Remarks</span>
+                                <div id="ai-positive-quotes" class="flex flex-col gap-3"></div>
+                            </div>
+                            <p id="ai-disclaimer-note" class="font-mono text-mono-sm text-on-surface-variant border-t border-outline-variant pt-3 break-words">
+                                These are customer opinions from reviews, not an official inspection.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" class="suggested-q min-h-[44px] px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-accent hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+                                Are there any hygiene complaints about Udupi Ruchi?
+                            </button>
+                            <button type="button" class="suggested-q min-h-[44px] px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-accent hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+                                Have customers reported stale food?
+                            </button>
+                            <button type="button" class="suggested-q min-h-[44px] px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-accent hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+                                What do customers say about cleanliness at Udupi Ruchi?
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDITORIAL INTEGRITY SECTION -->
+        <section id="about" class="bg-surface-container-low">
+            <div class="max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5 flex flex-col gap-3">
+                    <p class="font-label text-label-sm uppercase text-accent">EDITORIAL INTEGRITY</p>
+                    <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface">Transparency Matters.</h2>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+                        <p class="font-body text-body-lg text-on-surface">Based on actual available customer reviews.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+                        <p class="font-body text-body-lg text-on-surface">No exaggerated complaints.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+                        <p class="font-body text-body-lg text-on-surface">No unsupported restaurant safety claims.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+                        <p class="font-body text-body-lg text-on-surface">Original review evidence wherever available.</p>
+                    </div>
+                    <div class="sm:col-span-2 flex items-start gap-3 border-t border-outline-variant pt-5">
+                        <i data-lucide="info" class="w-5 h-5 text-on-surface-variant shrink-0 mt-0.5"></i>
+                        <div class="flex flex-col gap-2">
+                            <p class="font-body text-body-md text-on-surface-variant">
+                                Customer opinions are not official food-safety inspections. SafeBite organizes public customer feedback for informed dining decisions.
+                            </p>
+                            <p id="voice-privacy-note" class="font-body text-body-md text-on-surface-variant">
+                                Voice input uses your browser's speech recognition. SafeBite does not record or store audio.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto px-6 md:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-headline text-title-lg text-on-surface">SafeBite</span>
+            <span class="font-body text-body-md text-on-surface-variant text-center sm:text-right">Customer opinions from reviews, not an official inspection. Review data credit: Zomato (Kaggle public dataset).</span>
+        </div>
+    </footer>
+
+    <!-- RESTAURANT DETAIL MODAL -->
+    <div id="restaurant-modal" class="hidden fixed inset-0 z-50 bg-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-surface-container border border-outline rounded-xl max-w-xl w-full overflow-hidden shadow-2xl">
+            <div class="relative h-56 bg-surface-container-low">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="editorial-scrim absolute inset-0"></div>
+                <div class="absolute bottom-4 left-5 right-5 flex flex-col gap-0.5">
+                    <span id="modal-type-badge" class="font-label text-label-sm uppercase text-accent"></span>
+                    <span id="modal-id-badge" class="font-mono text-mono-sm text-on-surface-variant"></span>
+                </div>
+                <button id="modal-close-btn" type="button" aria-label="Close details"
+                    class="absolute top-4 right-4 w-11 h-11 rounded-full bg-surface/90 border border-outline text-on-surface flex items-center justify-center hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-6 flex flex-col gap-4">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <h3 id="modal-title" class="font-headline text-headline-md text-on-surface"></h3>
+                        <p id="modal-meta" class="font-body text-body-md text-on-surface-variant"></p>
+                        <p id="modal-address" class="font-body text-body-md text-on-surface-variant pt-1"></p>
+                    </div>
+                    <span id="modal-rating" class="shrink-0 font-mono text-mono-sm text-accent px-3 py-1 rounded-full bg-surface border border-outline-variant tabular-nums"></span>
+                </div>
+                <p id="modal-summary" class="font-body text-body-md text-on-surface break-words"></p>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button id="modal-ask-ai-btn" type="button"
+                        class="min-h-[44px] px-5 py-2.5 rounded-full bg-primary text-on-primary hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent font-label text-label-lg transition-colors duration-state-change">
+                        Ask SafeBite AI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU / HELP DRAWER (DESKTOP) & BOTTOM SHEET (MOBILE) -->
+    <div id="menu-help-backdrop" class="hidden fixed inset-0 z-50 bg-surface/80 backdrop-blur-sm">
+        <aside id="menu-help-dialog" role="dialog" aria-modal="true" aria-labelledby="menu-help-title"
+            class="fixed inset-x-0 bottom-0 md:inset-y-0 md:left-auto md:right-0 w-full md:w-[440px] md:max-w-[92vw] max-h-[88vh] md:max-h-screen bg-surface-container border-t md:border-t-0 md:border-l border-outline rounded-t-2xl md:rounded-none shadow-2xl flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="info" class="w-5 h-5 text-accent shrink-0"></i>
+                    <h2 id="menu-help-title" class="font-headline text-headline-md text-on-surface truncate">Menu &amp; Help</h2>
+                </div>
+                <button id="menu-help-close-btn" type="button" aria-label="Close menu and help"
+                    class="w-11 h-11 shrink-0 rounded-full bg-surface border border-outline text-on-surface flex items-center justify-center hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-5 py-4 flex flex-col gap-3 min-w-0">
+                <div class="shrink-0 border border-outline-variant rounded-md bg-surface overflow-hidden">
+                    <button type="button" id="acc-btn-how" aria-expanded="true" aria-controls="acc-panel-how"
+                        class="menu-accordion-btn w-full min-h-[44px] px-4 py-3 flex items-center justify-between gap-3 text-left font-title text-title-md text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                        <span>How SafeBite works</span>
+                        <i data-lucide="chevron-down" class="menu-acc-icon w-4 h-4 text-accent shrink-0 rotate-180 transition-transform duration-state-change"></i>
+                    </button>
+                    <div id="acc-panel-how" class="px-4 pb-4 pt-1 flex flex-col gap-2.5 font-body text-body-md text-on-surface-variant break-words">
+                        <p>Ask a question about a restaurant or hygiene concern. SafeBite finds matching customer reviews from the dataset and lets you read what reviewers said alongside a short evidence summary.</p>
+                        <p class="font-label text-label-lg text-on-surface pt-1">What it does not do:</p>
+                        <ul class="list-disc pl-5 flex flex-col gap-1">
+                            <li>No pass/fail safety verdicts or certifications.</li>
+                            <li>No numeric hygiene scores or rankings.</li>
+                            <li>No official food-safety inspections.</li>
+                            <li>No medical advice or diagnosis.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="shrink-0 border border-outline-variant rounded-md bg-surface overflow-hidden">
+                    <button type="button" id="acc-btn-data" aria-expanded="false" aria-controls="acc-panel-data"
+                        class="menu-accordion-btn w-full min-h-[44px] px-4 py-3 flex items-center justify-between gap-3 text-left font-title text-title-md text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                        <span>Data source and licence</span>
+                        <i data-lucide="chevron-down" class="menu-acc-icon w-4 h-4 text-accent shrink-0 transition-transform duration-state-change"></i>
+                    </button>
+                    <div id="acc-panel-data" class="hidden px-4 pb-4 pt-1 flex flex-col gap-2 font-body text-body-md text-on-surface-variant break-words">
+                        <p><strong class="text-on-surface">Dataset:</strong> <span class="font-mono text-mono-sm">data/zomato.csv</span> (Bengaluru Restaurants)</p>
+                        <p><strong class="text-on-surface">Credit:</strong> Zomato (Kaggle public dataset)</p>
+                        <p><strong class="text-on-surface">Coverage:</strong> <span id="menu-stats-restaurants" class="font-mono text-mono-sm tabular-nums">6,944</span> restaurants · <span id="menu-stats-reviews" class="font-mono text-mono-sm tabular-nums">137,113</span> customer reviews</p>
+                        <p><strong class="text-on-surface">Review date range:</strong> <span class="font-mono text-mono-sm">Unknown</span> (not provided in source CSV)</p>
+                    </div>
+                </div>
+
+                <div class="shrink-0 border border-outline-variant rounded-md bg-surface overflow-hidden">
+                    <button type="button" id="acc-btn-faq" aria-expanded="false" aria-controls="acc-panel-faq"
+                        class="menu-accordion-btn w-full min-h-[44px] px-4 py-3 flex items-center justify-between gap-3 text-left font-title text-title-md text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                        <span>FAQ</span>
+                        <i data-lucide="chevron-down" class="menu-acc-icon w-4 h-4 text-accent shrink-0 transition-transform duration-state-change"></i>
+                    </button>
+                    <div id="acc-panel-faq" class="hidden px-4 pb-4 pt-1 flex flex-col gap-3 font-body text-body-md text-on-surface-variant break-words">
+                        <div>
+                            <p class="font-semibold text-on-surface">Is this an official inspection?</p>
+                            <p>No. SafeBite reflects customer-written reviews from a public dataset, not government or laboratory inspections.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-on-surface">Why is there no score or ranking?</p>
+                            <p>Reviews cannot be verified as official safety metrics, so SafeBite shows raw review counts and excerpts without assigning safety grades or rankings.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-on-surface">What if nothing matches?</p>
+                            <p>SafeBite reports 0 matching reviews for that query rather than guessing or generating unsupported complaints.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-on-surface">Why is my restaurant not found?</p>
+                            <p>Only restaurants present in data/zomato.csv are indexed. If a name is slightly misspelled, SafeBite suggests closest matches when available.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-on-surface">Can I trust the results?</p>
+                            <p>All answers are checked against retrieved reviews to prevent exaggerated claims, though customer reviews reflect personal opinions and may be outdated.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shrink-0 border border-outline-variant rounded-md bg-surface overflow-hidden">
+                    <button type="button" id="acc-btn-official" aria-expanded="false" aria-controls="acc-panel-official"
+                        class="menu-accordion-btn w-full min-h-[44px] px-4 py-3 flex items-center justify-between gap-3 text-left font-title text-title-md text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                        <span>Official information</span>
+                        <i data-lucide="chevron-down" class="menu-acc-icon w-4 h-4 text-accent shrink-0 transition-transform duration-state-change"></i>
+                    </button>
+                    <div id="acc-panel-official" class="hidden px-4 pb-4 pt-1 font-body text-body-md text-on-surface-variant break-words">
+                        <p>For official information, check the restaurant's FSSAI licence and your local health department inspection records.</p>
+                    </div>
+                </div>
+
+                <div class="shrink-0 border border-outline-variant rounded-md bg-surface overflow-hidden">
+                    <button type="button" id="acc-btn-privacy" aria-expanded="false" aria-controls="acc-panel-privacy"
+                        class="menu-accordion-btn w-full min-h-[44px] px-4 py-3 flex items-center justify-between gap-3 text-left font-title text-title-md text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                        <span>Privacy</span>
+                        <i data-lucide="chevron-down" class="menu-acc-icon w-4 h-4 text-accent shrink-0 transition-transform duration-state-change"></i>
+                    </button>
+                    <div id="acc-panel-privacy" class="hidden px-4 pb-4 pt-1 font-body text-body-md text-on-surface-variant break-words">
+                        <p>SafeBite has no accounts and saves no history. Voice input uses your browser's speech recognition. SafeBite does not record or store audio.</p>
+                    </div>
+                </div>
+
+                <div class="shrink-0 border border-outline-variant rounded-md bg-surface overflow-hidden">
+                    <button type="button" id="acc-btn-settings" aria-expanded="false" aria-controls="acc-panel-settings"
+                        class="menu-accordion-btn w-full min-h-[44px] px-4 py-3 flex items-center justify-between gap-3 text-left font-title text-title-md text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                        <span>Settings</span>
+                        <i data-lucide="chevron-down" class="menu-acc-icon w-4 h-4 text-accent shrink-0 transition-transform duration-state-change"></i>
+                    </button>
+                    <div id="acc-panel-settings" class="hidden px-4 pb-4 pt-2 flex flex-col gap-3 font-body text-body-md text-on-surface-variant">
+                        <button id="menu-voice-toggle" type="button" role="switch" aria-checked="false"
+                            class="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-3 text-on-surface hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+                            <span>Read answers aloud</span>
+                            <span id="menu-voice-state" class="font-mono text-mono-sm text-accent">OFF</span>
+                        </button>
+                        <button id="menu-theme-toggle" type="button" role="switch" aria-checked="true"
+                            class="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-3 text-on-surface hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change">
+                            <span>Dark theme</span>
+                            <span id="menu-theme-state" class="font-mono text-mono-sm text-accent">Dark</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="shrink-0 border border-outline-variant rounded-md bg-surface overflow-hidden">
+                    <button type="button" id="acc-btn-report" aria-expanded="false" aria-controls="acc-panel-report"
+                        class="menu-accordion-btn w-full min-h-[44px] px-4 py-3 flex items-center justify-between gap-3 text-left font-title text-title-md text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                        <span>Report a wrong result</span>
+                        <i data-lucide="chevron-down" class="menu-acc-icon w-4 h-4 text-accent shrink-0 transition-transform duration-state-change"></i>
+                    </button>
+                    <div id="acc-panel-report" class="hidden px-4 pb-4 pt-1 flex flex-col gap-3 font-body text-body-md text-on-surface-variant break-words">
+                        <p>Spotted an issue with a restaurant summary or review match? Send an email report directly from your mail app.</p>
+                        <a id="menu-report-link"
+                            href="mailto:feedback@safebite.local?subject=SafeBite%20Wrong%20Result%20Report"
+                            class="min-h-[44px] px-4 py-2 rounded-full bg-surface-container border border-outline text-on-surface hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent inline-flex items-center justify-center gap-2 font-label text-label-lg transition-colors duration-state-change">
+                            <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
+                            <span>Email wrong result report</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-outline-variant bg-surface-container-low shrink-0">
+                <p id="menu-help-disclaimer" class="font-mono text-mono-sm text-on-surface-variant break-words">
+                    These are customer opinions from reviews, not an official inspection.
+                </p>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        const SETTING_READ_ALOUD_KEY = 'safebite_read_aloud';
+        const SETTING_THEME_KEY = 'safebite_theme';
+        let loadedRestaurants = [];
+        let activeFilter = 'all';
+        let searchQuery = '';
+        let galleryOffset = 0;
+        const GALLERY_LIMIT = 15;
+
+        function readStoredSetting(key, fallback) {
+            try {
+                const val = localStorage.getItem(key);
+                return val !== null ? val : fallback;
+            } catch (_) {
+                return fallback;
+            }
+        }
+
+        function writeStoredSetting(key, value) {
+            try {
+                localStorage.setItem(key, String(value));
+            } catch (_) {}
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        async function loadStats() {
+            try {
+                const resp = await fetch('/api/stats');
+                if (!resp.ok) return;
+                const s = await resp.json();
+                const sub = document.getElementById('explore-subtitle');
+                if (sub && s.restaurants_catalog_count && s.valid_unique_reviews) {
+                    const rCount = Number(s.restaurants_catalog_count).toLocaleString();
+                    const vCount = Number(s.valid_unique_reviews).toLocaleString();
+                    sub.textContent = `Explore ${rCount} restaurants and ${vCount} real customer reviews from data/zomato.csv.`;
+                    const menuRest = document.getElementById('menu-stats-restaurants');
+                    const menuRev = document.getElementById('menu-stats-reviews');
+                    if (menuRest) menuRest.textContent = rCount;
+                    if (menuRev) menuRev.textContent = vCount;
+                }
+            } catch (_) {}
+        }
+
+        function formatConcernLabel(tag) {
+            const map = {
+                foreign_objects: 'Foreign Objects',
+                freshness: 'Freshness',
+                pests: 'Pest Concerns',
+                cleanliness: 'Cleanliness',
+                illness: 'Illness',
+                positive_cleanliness: 'Positive Cleanliness',
+                general: 'Hygiene'
+            };
+            return map[tag] || 'Hygiene';
+        }
+
+        function highlightMatches(text, matchedWords, isPositive) {
+            let html = escapeHtml(text);
+            const cls = isPositive
+                ? 'text-accent font-semibold underline underline-offset-4'
+                : 'text-warning font-semibold underline underline-offset-4';
+            const unique = [...new Set((matchedWords || []).filter(Boolean))].sort((a, b) => b.length - a.length);
+            for (const word of unique) {
+                const escapedWord = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const re = new RegExp(`\\b(${escapedWord})\\b`, 'gi');
+                html = html.replace(re, `<span class="${cls}">$1</span>`);
+            }
+            return html;
+        }
+
+        async function loadFeaturedEvidence() {
+            const grid = document.getElementById('featured-evidence-grid');
+            try {
+                const resp = await fetch('/api/featured-evidence');
+                if (!resp.ok) throw new Error('Failed');
+                const data = await resp.json();
+                const items = data.reviews || [];
+                if (!items.length) {
+                    grid.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">No featured reviews available.</p>';
+                    return;
+                }
+                grid.innerHTML = items.map(item => {
+                    const isPest = item.concern_tag === 'pests';
+                    const badgeBorder = isPest ? 'border-complaint text-complaint' : 'border-warning text-warning';
+                    const highlighted = highlightMatches(item.text, item.matched_words, false);
+                    const ratingStr = item.rating && item.rating !== 'Unknown' ? `${escapeHtml(item.rating)} ★` : 'Rating: Unknown';
+                    return `
+            <article class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                    <span role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface border ${badgeBorder}">
+                        <span class="font-label text-label-sm uppercase">${escapeHtml(item.concern_label)}</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${ratingStr} · ${escapeHtml(item.date || 'Unknown')}</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface text-pretty break-words">"${highlighted}"</p>
+                <footer class="border-t border-outline-variant pt-2 flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-on-surface">${escapeHtml(item.restaurant_name)}</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">${escapeHtml(item.city)}</span>
+                </footer>
+            </article>`;
+                }).join('');
+            } catch (_) {
+                grid.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">Unable to load featured customer reviews right now.</p>';
+            }
+        }
+
+        async function renderGallery(append = false) {
+            const container = document.getElementById('restaurant-masonry');
+            const emptyState = document.getElementById('gallery-empty-state');
+            const loadMoreBtn = document.getElementById('load-more-restaurants-btn');
+
+            if (!append) {
+                galleryOffset = 0;
+                loadedRestaurants = [];
+            }
+
+            const params = new URLSearchParams({
+                limit: String(GALLERY_LIMIT),
+                offset: String(galleryOffset)
+            });
+            if (searchQuery.trim()) params.set('q', searchQuery.trim());
+            if (activeFilter !== 'all') {
+                params.set('cuisine', activeFilter);
+            }
+
+            try {
+                const resp = await fetch(`/restaurants?${params.toString()}`);
+                if (!resp.ok) throw new Error('Failed to load restaurants');
+                const data = await resp.json();
+                const items = data.items || [];
+                loadedRestaurants = append ? loadedRestaurants.concat(items) : items;
+                galleryOffset += items.length;
+
+                if (loadedRestaurants.length === 0) {
+                    container.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                    loadMoreBtn.classList.add('hidden');
+                    return;
+                }
+                emptyState.classList.add('hidden');
+
+                if (galleryOffset < (data.filtered_total || 0)) {
+                    loadMoreBtn.classList.remove('hidden');
+                } else {
+                    loadMoreBtn.classList.add('hidden');
+                }
+
+                const aspects = ['aspect-[3/4]', 'aspect-[16/10]', 'aspect-square', 'aspect-[4/3]'];
+                container.innerHTML = loadedRestaurants.map((r, idx) => {
+                    const aspectCls = aspects[idx % aspects.length];
+                    const ratingLabel = r.rating && r.rating !== 'Unknown' ? `${escapeHtml(r.rating)} ★` : 'N/A';
+                    const imgSrc = escapeHtml(r.image || '/images/north_indian.jpg');
+                    return `
+        <article data-id="${escapeHtml(r.restaurant_key)}"
+          class="restaurant-card break-inside-avoid group relative bg-surface-container border border-outline-variant rounded-md overflow-hidden hover:border-primary transition-colors duration-state-change cursor-pointer">
+          <div class="relative ${aspectCls} w-full overflow-hidden bg-surface-container-low">
+            <img src="${imgSrc}" alt="${escapeHtml(r.name)} — ${escapeHtml(r.cuisine)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-image-zoom ease-image-zoom">
+            <div class="editorial-scrim absolute inset-0"></div>
+            <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-surface/85 border border-outline-variant font-label text-label-sm text-on-surface truncate max-w-[65%]">${escapeHtml(r.cuisine)}</span>
+              <span class="px-2.5 py-1 rounded-full bg-surface/85 border border-outline-variant font-mono text-mono-sm text-accent tabular-nums">${ratingLabel}</span>
+            </div>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <h3 class="font-title text-title-lg text-on-surface break-words">${escapeHtml(r.name)}</h3>
+            <p class="font-body text-body-md text-on-surface-variant">${escapeHtml(r.location)}</p>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums pt-1">${Number(r.reviews).toLocaleString()} dataset reviews</span>
+          </div>
+        </article>`;
+                }).join('');
+
+                lucide.createIcons();
+            } catch (_) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                loadMoreBtn.classList.add('hidden');
+            }
+        }
+
+        function renderReviewCard(item, isPositive) {
+            const label = formatConcernLabel(item.concern_tag);
+            const tagClass = isPositive ? 'text-accent' : (item.concern_tag === 'pests' ? 'text-complaint' : 'text-warning');
+            const ratingText = item.rating && item.rating !== 'Unknown' ? `${escapeHtml(item.rating)} ★` : 'Rating: Unknown';
+            const dateText = escapeHtml(item.date || 'Unknown');
+            const sourceText = escapeHtml(item.source || 'Dataset');
+            const highlighted = highlightMatches(item.text || '', item.matched_words, isPositive);
+
+            return `
+        <div class="p-4 rounded-md bg-surface border border-outline-variant flex flex-col gap-2 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-title text-title-md text-on-surface break-words">${escapeHtml(item.restaurant_name)}</span>
+            <span class="font-mono text-mono-sm ${tagClass}">${escapeHtml(label)}</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant break-words">"${highlighted}"</p>
+          <span class="font-mono text-mono-sm text-on-surface-variant break-words">${ratingText} · Date: ${dateText} · ${sourceText}</span>
+        </div>`;
+        }
+
+        let pendingReviews = [];
+        let showingAllReviews = false;
+        let lastResponseData = null;
+        let readAnswersAloud = false;
+        let activeRecognition = null;
+        let isListening = false;
+
+        const VOICE_MAX_CHARS = 200;
+        const CODE_DISCLAIMER = 'These are customer opinions from reviews, not an official inspection.';
+
+        function sanitizeVoiceInput(raw) {
+            const stripped = String(raw || '')
+                .replace(/<[^>]*>/g, ' ')
+                .replace(/[\u0000-\u001F\u007F]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            return stripped.slice(0, VOICE_MAX_CHARS);
+        }
+
+        function setVoiceStatus(message, listening = false) {
+            const region = document.getElementById('voice-status-region');
+            const textEl = document.getElementById('voice-status-text');
+            const dotEl = document.getElementById('voice-listening-dot');
+            if (!region || !textEl) return;
+            if (!message) {
+                region.classList.add('hidden');
+                textEl.textContent = '';
+                if (dotEl) dotEl.classList.add('hidden');
+                return;
+            }
+            textEl.textContent = message;
+            region.classList.remove('hidden');
+            if (dotEl) dotEl.classList.toggle('hidden', !listening);
+        }
+
+        function updateSpeechControlsVisibility(speaking) {
+            const pauseBtn = document.getElementById('voice-pause-btn');
+            const stopBtn = document.getElementById('voice-stop-btn');
+            const pauseLabel = document.getElementById('voice-pause-label');
+            if (pauseBtn) pauseBtn.classList.toggle('hidden', !speaking);
+            if (stopBtn) stopBtn.classList.toggle('hidden', !speaking);
+            if (!speaking && pauseLabel) pauseLabel.textContent = 'Pause';
+        }
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            updateSpeechControlsVisibility(false);
+        }
+
+        function speakUtterances(lines) {
+            if (!('speechSynthesis' in window) || !lines.length) return;
+            stopSpeech();
+            const validLines = lines.map(t => String(t || '').trim()).filter(Boolean);
+            if (!validLines.length) return;
+
+            updateSpeechControlsVisibility(true);
+            validLines.forEach((line, idx) => {
+                const utt = new SpeechSynthesisUtterance(line);
+                utt.lang = 'en-IN';
+                if (idx === validLines.length - 1) {
+                    utt.onend = () => updateSpeechControlsVisibility(false);
+                    utt.onerror = () => updateSpeechControlsVisibility(false);
+                }
+                window.speechSynthesis.speak(utt);
+            });
+        }
+
+        function speakSummaryResponse(data) {
+            if (!readAnswersAloud || !data) return;
+            const summary = String(data.summary || '').trim();
+            const disclaimer = String(data.disclaimer || CODE_DISCLAIMER).trim();
+            const lines = [];
+            if (summary) lines.push(summary);
+            lines.push(disclaimer || CODE_DISCLAIMER);
+            speakUtterances(lines);
+        }
+
+        function speakReviewCards() {
+            if (!lastResponseData) return;
+            const combined = [
+                ...(lastResponseData.reviews || []),
+                ...(lastResponseData.positive_reviews || []),
+            ].slice(0, 5);
+            if (!combined.length) return;
+
+            const lines = combined.map(item => {
+                const rating = item.rating && item.rating !== 'Unknown' ? `${item.rating} stars` : 'Unknown rating';
+                const date = item.date || 'Unknown';
+                return `One reviewer wrote: ${item.text}. Rating: ${rating}. Date: ${date}.`;
+            });
+            speakUtterances(lines);
+        }
+
+        function syncReadAloudUi(enabled) {
+            readAnswersAloud = Boolean(enabled);
+            const toggleBtn = document.getElementById('voice-autoplay-toggle');
+            const toggleLabel = document.getElementById('voice-autoplay-label');
+            const menuToggle = document.getElementById('menu-voice-toggle');
+            const menuState = document.getElementById('menu-voice-state');
+            if (toggleBtn) toggleBtn.setAttribute('aria-pressed', readAnswersAloud ? 'true' : 'false');
+            if (toggleLabel) toggleLabel.textContent = readAnswersAloud ? 'ON' : 'OFF';
+            if (menuToggle) menuToggle.setAttribute('aria-checked', readAnswersAloud ? 'true' : 'false');
+            if (menuState) menuState.textContent = readAnswersAloud ? 'ON' : 'OFF';
+            if (!readAnswersAloud) stopSpeech();
+        }
+
+        function syncThemeUi(theme) {
+            const isDark = theme !== 'light';
+            document.documentElement.classList.toggle('dark', isDark);
+            const themeBtn = document.getElementById('menu-theme-toggle');
+            const themeState = document.getElementById('menu-theme-state');
+            if (themeBtn) themeBtn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+            if (themeState) themeState.textContent = isDark ? 'Dark' : 'Light';
+        }
+
+        function initMenuHelpPanel() {
+            const triggerBtn = document.getElementById('menu-help-btn');
+            const backdrop = document.getElementById('menu-help-backdrop');
+            const dialog = document.getElementById('menu-help-dialog');
+            const closeBtn = document.getElementById('menu-help-close-btn');
+            const menuVoiceBtn = document.getElementById('menu-voice-toggle');
+            const menuThemeBtn = document.getElementById('menu-theme-toggle');
+            if (!triggerBtn || !backdrop || !dialog) return;
+
+            const savedAloud = readStoredSetting(SETTING_READ_ALOUD_KEY, 'false') === 'true';
+            syncReadAloudUi(savedAloud);
+            const savedTheme = readStoredSetting(SETTING_THEME_KEY, 'dark');
+            syncThemeUi(savedTheme === 'light' ? 'light' : 'dark');
+
+            function getFocusable() {
+                return [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+                    .filter(el => el.getClientRects().length > 0);
+            }
+
+            function openPanel() {
+                backdrop.classList.remove('hidden');
+                triggerBtn.setAttribute('aria-expanded', 'true');
+                if (closeBtn) closeBtn.focus();
+            }
+
+            function closePanel() {
+                if (backdrop.classList.contains('hidden')) return;
+                backdrop.classList.add('hidden');
+                triggerBtn.setAttribute('aria-expanded', 'false');
+                triggerBtn.focus();
+            }
+
+            triggerBtn.addEventListener('click', () => {
+                if (backdrop.classList.contains('hidden')) openPanel();
+                else closePanel();
+            });
+
+            if (closeBtn) closeBtn.addEventListener('click', closePanel);
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) closePanel();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (backdrop.classList.contains('hidden')) return;
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closePanel();
+                    return;
+                }
+                if (e.key === 'Tab') {
+                    const focusables = getFocusable();
+                    if (!focusables.length) return;
+                    const first = focusables[0];
+                    const last = focusables[focusables.length - 1];
+                    if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+                        e.preventDefault();
+                        last.focus();
+                    } else if (!e.shiftKey && document.activeElement === last) {
+                        e.preventDefault();
+                        first.focus();
+                    }
+                }
+            });
+
+            dialog.querySelectorAll('.menu-accordion-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const panelId = btn.getAttribute('aria-controls');
+                    const panel = panelId ? document.getElementById(panelId) : null;
+                    if (!panel) return;
+                    const expanded = btn.getAttribute('aria-expanded') === 'true';
+                    btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+                    panel.classList.toggle('hidden', expanded);
+                    const icon = btn.querySelector('.menu-acc-icon');
+                    if (icon) icon.classList.toggle('rotate-180', !expanded);
+                });
+            });
+
+            if (menuVoiceBtn) {
+                menuVoiceBtn.addEventListener('click', () => {
+                    const next = !readAnswersAloud;
+                    writeStoredSetting(SETTING_READ_ALOUD_KEY, next ? 'true' : 'false');
+                    syncReadAloudUi(next);
+                });
+            }
+
+            if (menuThemeBtn) {
+                menuThemeBtn.addEventListener('click', () => {
+                    const nextTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                    writeStoredSetting(SETTING_THEME_KEY, nextTheme);
+                    syncThemeUi(nextTheme);
+                });
+            }
+        }
+
+        function setMicListeningState(listening) {
+            isListening = listening;
+            const micBtn = document.getElementById('voice-mic-btn');
+            if (!micBtn) return;
+            micBtn.setAttribute('aria-pressed', listening ? 'true' : 'false');
+            micBtn.classList.toggle('border-accent', listening);
+            micBtn.classList.toggle('text-accent', listening);
+        }
+
+        function initVoiceAssistant() {
+            const micBtn = document.getElementById('voice-mic-btn');
+            const toggleBtn = document.getElementById('voice-autoplay-toggle');
+            const pauseBtn = document.getElementById('voice-pause-btn');
+            const stopBtn = document.getElementById('voice-stop-btn');
+            const readReviewsBtn = document.getElementById('voice-read-reviews-btn');
+            const inputEl = document.getElementById('ai-query-input');
+
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                if (micBtn) micBtn.classList.add('hidden');
+                setVoiceStatus("Voice isn't supported in this browser. You can type your question.");
+            } else if (micBtn) {
+                micBtn.addEventListener('click', () => {
+                    if (isListening && activeRecognition) {
+                        activeRecognition.stop();
+                        return;
+                    }
+                    stopSpeech();
+                    const rec = new SpeechRec();
+                    activeRecognition = rec;
+                    rec.lang = 'en-IN';
+                    rec.interimResults = false;
+                    rec.maxAlternatives = 1;
+
+                    rec.onstart = () => {
+                        setMicListeningState(true);
+                        setVoiceStatus('Listening...', true);
+                    };
+
+                    rec.onresult = (event) => {
+                        const res = event.results && event.results[0] && event.results[0][0];
+                        const cleaned = sanitizeVoiceInput(res ? res.transcript : '');
+                        const conf = res && typeof res.confidence === 'number' ? res.confidence : 1.0;
+                        setMicListeningState(false);
+
+                        if (!cleaned || conf < 0.35) {
+                            setVoiceStatus('Could not hear a clear question. Please try again or type your question.');
+                            return;
+                        }
+
+                        inputEl.value = cleaned;
+                        if (conf < 0.7) {
+                            setVoiceStatus(`Heard: "${cleaned}" — please review or edit your question, then press Send.`);
+                            inputEl.focus();
+                            return;
+                        }
+
+                        setVoiceStatus(`Heard: "${cleaned}" — searching reviews...`);
+                        runAiQuery(cleaned);
+                    };
+
+                    rec.onerror = (event) => {
+                        setMicListeningState(false);
+                        const err = event && event.error;
+                        if (err === 'not-allowed' || err === 'service-not-allowed') {
+                            setVoiceStatus('Microphone permission denied. Allow mic access in browser settings or type your question.');
+                        } else if (err === 'no-speech') {
+                            setVoiceStatus('No speech detected. Tap the microphone and try speaking again.');
+                        } else if (err === 'network') {
+                            setVoiceStatus('Voice recognition hit a network error. Please try again or type your question.');
+                        } else {
+                            setVoiceStatus('Voice recognition stopped. Please try again or type your question.');
+                        }
+                    };
+
+                    rec.onend = () => {
+                        setMicListeningState(false);
+                        activeRecognition = null;
+                    };
+
+                    try {
+                        rec.start();
+                    } catch (_) {
+                        setMicListeningState(false);
+                        setVoiceStatus('Unable to start microphone right now. You can type your question.');
+                    }
+                });
+            }
+
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    const next = !readAnswersAloud;
+                    writeStoredSetting(SETTING_READ_ALOUD_KEY, next ? 'true' : 'false');
+                    syncReadAloudUi(next);
+                });
+            }
+
+            if (pauseBtn) {
+                pauseBtn.addEventListener('click', () => {
+                    if (!('speechSynthesis' in window)) return;
+                    const labelEl = document.getElementById('voice-pause-label');
+                    if (window.speechSynthesis.paused) {
+                        window.speechSynthesis.resume();
+                        if (labelEl) labelEl.textContent = 'Pause';
+                    } else {
+                        window.speechSynthesis.pause();
+                        if (labelEl) labelEl.textContent = 'Resume';
+                    }
+                });
+            }
+
+            if (stopBtn) stopBtn.addEventListener('click', () => stopSpeech());
+            if (readReviewsBtn) readReviewsBtn.addEventListener('click', () => speakReviewCards());
+
+            window.addEventListener('beforeunload', () => stopSpeech());
+            window.addEventListener('pagehide', () => stopSpeech());
+        }
+
+        function renderVisibleReviews() {
+            const quotesEl = document.getElementById('ai-evidence-quotes');
+            const showMoreBtn = document.getElementById('ai-show-more-btn');
+            const visible = showingAllReviews ? pendingReviews : pendingReviews.slice(0, 3);
+            quotesEl.innerHTML = visible.map(item => renderReviewCard(item, false)).join('');
+            if (pendingReviews.length > 3 && !showingAllReviews) {
+                showMoreBtn.textContent = `Show ${pendingReviews.length - 3} more review${pendingReviews.length - 3 === 1 ? '' : 's'}`;
+                showMoreBtn.classList.remove('hidden');
+            } else {
+                showMoreBtn.classList.add('hidden');
+            }
+        }
+
+        function getStateLabel(data) {
+            const counts = data.counts || {};
+            if (data.status === 'llm_error') return 'Rate limit or server error';
+            if (data.blocked) {
+                const map = {
+                    empty: 'Enter a question',
+                    too_long: 'Question too long',
+                    blocked_off_topic: 'Off-topic question',
+                    blocked_verdict: 'Verdict not provided',
+                    blocked_medical: 'Medical advice declined',
+                    blocked_injection: 'Request blocked'
+                };
+                return map[data.status] || 'Guardrail notice';
+            }
+            if (data.status === 'restaurant_not_found') return 'Restaurant not in dataset';
+            if (data.status === 'multiple_restaurants') return 'Multiple restaurants detected';
+            if (data.status === 'no_match') return `0 of ${counts.total_restaurant_reviews ?? 0} reviews matched`;
+            const cCount = counts.complaint_count ?? (data.reviews || []).length;
+            const pCount = counts.positive_count ?? (data.positive_reviews || []).length;
+            return `${cCount} complaint${cCount === 1 ? '' : 's'} · ${pCount} positive remark${pCount === 1 ? '' : 's'}`;
+        }
+
+        async function runAiQuery(queryText) {
+            const boxEl = document.getElementById('ai-response-box');
+            const inputEl = document.getElementById('ai-query-input');
+            const countEl = document.getElementById('ai-evidence-count');
+            const answerEl = document.getElementById('ai-answer-text');
+            const noteEl = document.getElementById('ai-disclaimer-note');
+            const chipsEl = document.getElementById('ai-suggestion-chips');
+            const quotesEl = document.getElementById('ai-evidence-quotes');
+            const showMoreBtn = document.getElementById('ai-show-more-btn');
+            const posSectionEl = document.getElementById('ai-positive-section');
+            const posQuotesEl = document.getElementById('ai-positive-quotes');
+
+            stopSpeech();
+            boxEl.setAttribute('aria-busy', 'true');
+            countEl.textContent = 'Searching reviews...';
+            answerEl.textContent = 'Checking customer reviews for this restaurant...';
+            chipsEl.innerHTML = '';
+            chipsEl.classList.add('hidden');
+            pendingReviews = [];
+            showingAllReviews = false;
+            lastResponseData = null;
+            const readReviewsBtn = document.getElementById('voice-read-reviews-btn');
+            if (readReviewsBtn) readReviewsBtn.classList.add('hidden');
+            quotesEl.innerHTML = '';
+            showMoreBtn.classList.add('hidden');
+            posQuotesEl.innerHTML = '';
+            posSectionEl.classList.add('hidden');
+
+            const coldStartTimer = setTimeout(() => {
+                countEl.textContent = 'Waking up the server, this can take up to a minute...';
+                answerEl.textContent = 'The server is waking up from idle sleep. Your answer will appear shortly.';
+            }, 4000);
+
+            try {
+                const response = await fetch('/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: queryText })
+                });
+                clearTimeout(coldStartTimer);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+
+                countEl.textContent = getStateLabel(data);
+                answerEl.textContent = data.summary || '';
+                noteEl.textContent = `${data.disclaimer || CODE_DISCLAIMER} ${data.official_pointer || ''}`.trim();
+
+                const chipNames = (data.suggestions && data.suggestions.length)
+                    ? data.suggestions
+                    : (data.matched_restaurants || []);
+                if (chipNames.length > 0) {
+                    chipsEl.innerHTML = chipNames.map(name => `
+                        <button type="button"
+                            class="suggestion-chip min-h-[44px] inline-flex items-center text-left px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-accent hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent font-body text-body-md transition-colors duration-state-change">
+                            Hygiene complaints about ${escapeHtml(name)}?
+                        </button>`).join('');
+                    chipsEl.classList.remove('hidden');
+                    chipsEl.querySelectorAll('.suggestion-chip').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const q = btn.textContent.trim();
+                            inputEl.value = q;
+                            runAiQuery(q);
+                        });
+                    });
+                }
+
+                pendingReviews = data.reviews || [];
+                if (pendingReviews.length > 0) renderVisibleReviews();
+
+                const positives = data.positive_reviews || [];
+                if (positives.length > 0) {
+                    posQuotesEl.innerHTML = positives.map(item => renderReviewCard(item, true)).join('');
+                    posSectionEl.classList.remove('hidden');
+                }
+
+                lastResponseData = data;
+                if (readReviewsBtn && (pendingReviews.length > 0 || positives.length > 0)) {
+                    readReviewsBtn.classList.remove('hidden');
+                }
+                speakSummaryResponse(data);
+            } catch (_) {
+                clearTimeout(coldStartTimer);
+                countEl.textContent = 'Rate limit or server error';
+                answerEl.textContent = 'Could not reach the SafeBite server right now. Please try again in a moment.';
+                noteEl.textContent = CODE_DISCLAIMER;
+            } finally {
+                boxEl.setAttribute('aria-busy', 'false');
+                if (inputEl && document.activeElement !== inputEl) {
+                    inputEl.focus({ preventScroll: true });
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStats();
+            loadFeaturedEvidence();
+            renderGallery();
+            initVoiceAssistant();
+            initMenuHelpPanel();
+            lucide.createIcons();
+
+            const searchBar = document.getElementById('nav-search-bar');
+            const searchInput = document.getElementById('restaurant-search-input');
+            let searchDebounce = null;
+            document.getElementById('toggle-search-btn').addEventListener('click', () => {
+                searchBar.classList.toggle('hidden');
+                if (!searchBar.classList.contains('hidden')) searchInput.focus();
+            });
+            document.getElementById('clear-search-btn').addEventListener('click', () => {
+                searchQuery = '';
+                searchInput.value = '';
+                searchBar.classList.add('hidden');
+                renderGallery();
+            });
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                clearTimeout(searchDebounce);
+                searchDebounce = setTimeout(() => renderGallery(), 220);
+            });
+
+            document.getElementById('load-more-restaurants-btn').addEventListener('click', () => renderGallery(true));
+
+            document.getElementById('gallery-filters').addEventListener('click', (e) => {
+                const pill = e.target.closest('.filter-pill');
+                if (!pill) return;
+                activeFilter = pill.dataset.filter;
+                document.querySelectorAll('.filter-pill').forEach(btn => {
+                    const isMatch = btn.dataset.filter === activeFilter;
+                    btn.className = isMatch
+                        ? 'filter-pill min-h-[44px] px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change'
+                        : 'filter-pill min-h-[44px] px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+                });
+                renderGallery();
+            });
+
+            const modal = document.getElementById('restaurant-modal');
+            let modalRestaurant = null;
+            document.getElementById('restaurant-masonry').addEventListener('click', (e) => {
+                const card = e.target.closest('.restaurant-card');
+                if (card) {
+                    const item = loadedRestaurants.find(r => r.restaurant_key === card.dataset.id);
+                    if (!item) return;
+                    modalRestaurant = item;
+                    document.getElementById('modal-img').src = item.image || '/images/north_indian.jpg';
+                    document.getElementById('modal-img').alt = `${item.name} — ${item.cuisine}`;
+                    document.getElementById('modal-type-badge').textContent = `${item.rest_type} · ${item.cuisines}`;
+                    document.getElementById('modal-id-badge').textContent = `ID: ${item.restaurant_id} · ${item.source}`;
+                    document.getElementById('modal-title').textContent = item.name;
+                    document.getElementById('modal-meta').textContent = `${item.location} · ${Number(item.reviews).toLocaleString()} dataset reviews (${item.hygiene_mentions} hygiene-related)`;
+                    document.getElementById('modal-address').textContent = item.address !== 'Unknown' ? item.address : '';
+                    document.getElementById('modal-rating').textContent = item.rating !== 'Unknown' ? `${item.rating} ★` : 'Rating: Unknown';
+                    document.getElementById('modal-summary').textContent = item.sample_review ? `Sample review: "${item.sample_review}"` : 'Click Ask SafeBite AI to search all reviews for this restaurant.';
+                    modal.classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('modal-close-btn').addEventListener('click', () => modal.classList.add('hidden'));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) modal.classList.add('hidden');
+            });
+            modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+            document.getElementById('ai-show-more-btn').addEventListener('click', () => {
+                showingAllReviews = true;
+                renderVisibleReviews();
+            });
+            document.getElementById('modal-ask-ai-btn').addEventListener('click', () => {
+                if (!modalRestaurant) return;
+                const q = `Are there any hygiene complaints about ${modalRestaurant.name}?`;
+                document.getElementById('ai-query-input').value = q;
+                runAiQuery(q);
+                modal.classList.add('hidden');
+                document.getElementById('ai-assistant').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('ai-assistant-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                runAiQuery(document.getElementById('ai-query-input').value);
+            });
+            document.querySelectorAll('.suggested-q').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const q = btn.textContent.trim();
+                    document.getElementById('ai-query-input').value = q;
+                    runAiQuery(q);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

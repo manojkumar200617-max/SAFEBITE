@@ -1,0 +1,10 @@
+pandas
+pyarrow
+fastembed
+chromadb
+groq
+python-dotenv
+rapidfuzz
+flask
+pytest
+

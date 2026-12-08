@@ -1,0 +1,47 @@
+[
+  {
+    "review_id": "ccedab55386c5366",
+    "restaurant_id": "rest_23f6c1bf420a",
+    "restaurant_name": "154 Breakfast Club",
+    "concern_tag": "freshness",
+    "concern_label": "Food Quality",
+    "matched_words": [
+      "stale"
+    ],
+    "rating": "1.0",
+    "date": "Unknown",
+    "city": "Koramangala 3rd Block",
+    "source": "Zomato (Kaggle public dataset)",
+    "text": "I went here for breakfast. We ordered veg medley and masala omlette. Veg medley was really bad, the vegetables were stale. My stomach got upset after having breakfast here."
+  },
+  {
+    "review_id": "f1cd7841a608f517",
+    "restaurant_id": "rest_958d3c38f1c8",
+    "restaurant_name": "100\u00b0C",
+    "concern_tag": "pests",
+    "concern_label": "Pest Concerns",
+    "matched_words": [
+      "cockroach"
+    ],
+    "rating": "1.5",
+    "date": "Unknown",
+    "city": "BTM",
+    "source": "Zomato (Kaggle public dataset)",
+    "text": "Got served with cockroach in chicken kadai. Utterly disappointed with the service. Didn't taste any further. Would never recommend this place at all."
+  },
+  {
+    "review_id": "118cb09618e639ca",
+    "restaurant_id": "rest_876536d67ee0",
+    "restaurant_name": "3 Spice",
+    "concern_tag": "foreign_objects",
+    "concern_label": "Foreign Objects",
+    "matched_words": [
+      "plastic"
+    ],
+    "rating": "4.0",
+    "date": "Unknown",
+    "city": "Wilson Garden",
+    "source": "Zomato (Kaggle public dataset)",
+    "text": "the taste of chicken Hyderabad biriyani nice, but the plastic container won't keep food hot,otherwise service and food good."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "total_csv_rows": 51717,
+  "rows_missing_name": 0,
+  "rows_empty_reviews_list": 7595,
+  "rows_invalid_reviews_list": 0,
+  "raw_review_tuples": 1320051,
+  "invalid_or_short_reviews": 71460,
+  "duplicate_reviews_dropped": 1111478,
+  "valid_unique_reviews": 137113,
+  "total_restaurants": 6944
+}
