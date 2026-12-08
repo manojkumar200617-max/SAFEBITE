@@ -334,7 +334,10 @@ class SafeBiteRetriever:
         lazy_model: bool = True,
     ) -> None:
         self.client = chromadb.PersistentClient(path=str(chroma_dir))
-        self.collection = self.client.get_collection(name=collection_name)
+        self.collection = self.client.get_or_create_collection(
+            name=collection_name,
+            metadata={"hnsw:space": "cosine"},
+        )
         self.model_name = model_name
         self._model: TextEmbedding | None = None if lazy_model else TextEmbedding(model_name=model_name)
         self.restaurants_path = restaurants_path
